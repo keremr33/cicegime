@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080812"><title>Çiçeğim 🌷</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#080812;color:#fff;overflow:hidden;font-family:Georgia,serif}
+main{position:relative;width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 55%,#25172c,#080812 72%)}
+video{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#08081255,transparent 24%,transparent 70%,#080812aa)}
+.intro{position:absolute;top:6%;left:15px;right:15px;text-align:center;text-shadow:0 2px 22px #000;pointer-events:none}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#f4b8d1}
+h1{font-size:clamp(30px,7vw,58px);font-weight:400;margin:10px 0;color:#fff0f6}
+.sub{font:12px Arial,sans-serif;letter-spacing:.16em;color:#f5dce8}
+.actions{position:absolute;bottom:max(5%,env(safe-area-inset-bottom));left:0;right:0;text-align:center;padding:0 18px}
+button{border:1px solid #f6c0d6aa;border-radius:40px;padding:14px 27px;color:white;background:linear-gradient(135deg,#d979a5,#87456f);font:12px Arial,sans-serif;letter-spacing:.13em;box-shadow:0 8px 35px #d86da344;cursor:pointer}
+.note{position:absolute;inset:0;display:grid;place-items:center;padding:22px;background:#080812c9;backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:.7s}
+.note.open{opacity:1;visibility:visible}.paper{width:min(100%,480px);padding:36px 26px;text-align:center;border:1px solid #f3bfd34d;border-radius:23px;background:linear-gradient(145deg,#2c1a31,#151120);box-shadow:0 20px 80px #0009}
+.paper small{font:10px Arial,sans-serif;letter-spacing:.35em;color:#f3a9c8}.paper h2{font-weight:400;font-size:36px;color:#ffeaf2;margin:15px 0}.paper p{font-size:17px;line-height:1.8;color:#f2dce6}.sign{font-style:italic;color:#f3a9c8;font-size:20px;margin:20px 0 24px}
+.credit{position:absolute;bottom:12px;right:14px;color:#ffffff70;font:9px Arial,sans-serif;letter-spacing:.08em}
+#missing{position:absolute;z-index:4;max-width:420px;text-align:center;padding:25px;line-height:1.6;background:#211728;border:1px solid #f2b4ce55;border-radius:18px;display:none}
+@media(max-height:600px){.intro{top:2%}.sub{display:none}.actions{bottom:2%}.paper{padding:22px}}
+</style></head>
+<body><main>
+<video id="bouquet" autoplay muted loop playsinline preload="auto"><source src="video/lily_bouquet.mp4" type="video/mp4"></video>
+<div class="shade"></div>
+<header class="intro"><div class="kicker">sana küçük bir sürpriz</div><h1>Çiçeğim 🌷</h1><div class="sub">Bu buket sadece senin için…</div></header>
+<div id="missing">Orijinal buket videosu henüz oluşturulmamış. Önce <b>video_olustur.bat</b> dosyasını çalıştırmalısın.</div>
+<div class="actions"><button id="open">SANA BİR NOTUM VAR ✨</button></div>
+<section class="note" id="note"><div class="paper"><small>SADECE SANA</small><h2>Çiçeğim ❤️</h2><p>Bu buketi gördüğünde yüzünde küçücük de olsa bir gülümseme oluşsun istedim. İyi ki varsın. En güzel çiçekler bile senin kadar güzel değil.</p><div class="sign">Sana, sevgiyle…</div><button id="close">BUKETE GERİ DÖN</button></div></section>
+<div class="credit">Orijinal animasyon: Halil Çolak · kişisel sürpriz uyarlaması</div>
+</main><script>
+const v=document.getElementById('bouquet');v.addEventListener('error',()=>document.getElementById('missing').style.display='block');
+document.getElementById('open').onclick=()=>document.getElementById('note').classList.add('open');
+document.getElementById('close').onclick=()=>document.getElementById('note').classList.remove('open');
+</script></body></html>
